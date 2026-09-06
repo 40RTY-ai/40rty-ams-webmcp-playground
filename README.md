@@ -131,19 +131,6 @@ Naming the categories in beat 1 is what makes the first turn big: "a dress and
 heels" composes a small card, the line above composes four categories over a
 grid and rails.
 
-### Waiting properly — the thing that otherwise ruins it
-
-`send_message` **stops waiting at 15.00 seconds**, and these composing turns often
-take 25–30. When that happens it returns at exactly 15.00s with empty text and
-`status: "running"`. The turn has not failed; it is still composing. Measured: a
-reply that came back empty at 15s was complete and 448 characters by ~30s.
-
-So on `status: "running"`, poll `get_status` every 2–3s until `isRunning` is
-false and read `latestResponse`. **Do not resend** — the turn already running is
-the one doing the work, and a second would queue a second turn against the same
-layout. The prompt, the shared guide and `check-demo.mjs` all do this; without it
-an agent narrates "nothing happened" while the store visibly rebuilds.
-
 ### Ask for the look card, not for more scenario
 
 The beach pivot's exact wording matters more than it looks. Three phrasings,
